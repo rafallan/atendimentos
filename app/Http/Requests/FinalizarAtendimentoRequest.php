@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\AtendimentoStatus;
+use App\Models\Atendimento;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -13,7 +15,16 @@ class FinalizarAtendimentoRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $user = $this->user();
+        $atendimento = $this->route('atendimento');
+
+        if (! $user || ! $atendimento instanceof Atendimento) {
+            return false;
+        }
+
+        $guicheId = $this->session()->get('guiche_id');
+
+        return $user->can('finalizar', [$atendimento, is_numeric($guicheId) ? (int) $guicheId : null]);
     }
 
     /**
@@ -24,7 +35,14 @@ class FinalizarAtendimentoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', Rule::in(['finalizado', 'ausente', 'cancelado'])],
+            'status' => [
+                'required',
+                Rule::in([
+                    AtendimentoStatus::Finalizado->value,
+                    AtendimentoStatus::Ausente->value,
+                    AtendimentoStatus::Cancelado->value,
+                ]),
+            ],
             'observacao' => ['nullable', 'string', 'max:2000'],
         ];
     }

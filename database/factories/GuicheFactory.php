@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\GuicheStatus;
 use App\Models\Guiche;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,10 +19,13 @@ class GuicheFactory extends Factory
     public function definition(): array
     {
         return [
-            'nome' => 'Guiche '.fake()->unique()->numberBetween(1, 99),
+            'nome' => 'Guichê '.str_pad((string) fake()->unique()->numberBetween(1, 99), 2, '0', STR_PAD_LEFT),
             'numero' => fake()->unique()->numberBetween(1, 99),
-            'status' => 'ativo',
+            'status' => GuicheStatus::Ativo,
+            'motivo_pausa' => null,
+            'pausado_em' => null,
             'grupo_atendimento_id' => null,
+            'exclusivo_grupo' => false,
             'user_id' => null,
             'ativo' => true,
         ];

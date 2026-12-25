@@ -24,11 +24,15 @@ class EmitirSenhaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'grupo_atendimento_id' => ['required', 'exists:grupos_atendimento,id'],
+            'grupo_atendimento_id' => [
+                'required',
+                Rule::exists('grupos_atendimento', 'id')->where('ativo', true),
+            ],
             'tipo_prioridade_id' => [
                 'nullable',
                 Rule::exists('tipos_prioridade', 'id')->where('ativo', true),
             ],
+            'observacao_triagem' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

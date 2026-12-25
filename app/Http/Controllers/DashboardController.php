@@ -2,29 +2,48 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Atendimento;
 use App\Models\Chamada;
-use App\Models\Guiche;
-use App\Models\Senha;
+use App\Services\DashboardMetricsService;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(DashboardMetricsService $metrics): Response
     {
+        $dados = $metrics->obterMetricasDeHoje();
+
+        $ultimasChamadas = Chamada::query()
+            ->with([
+                'senha.grupoAtendimento:id,nome,prefixo',
+                'senha.tipoPrioridade:id,nome,sigla,cor',
+                'guiche:id,nome,numero',
+            ])
+            ->whereDate('chamada_em', today())
+            ->orderByDesc('chamada_em')
+            ->orderByDesc('id')
+            ->limit(10)
+            ->get()
+            ->map(fn (Chamada $c): array => [
+                'id' => $c->id,
+                'tipo' => $c->tipo->value,
+                'chamada_em' => $c->chamada_em->toISOString(),
+                'hora' => $c->chamada_em->format('H:i'),
+                'senha' => [
+                    'codigo' => $c->senha->codigo,
+                    'nivel_label' => $c->senha->nivel_prioridade->label(),
+                    'grupo_atendimento' => $c->senha->grupoAtendimento ? [
+                        'nome' => $c->senha->grupoAtendimento->nome,
+                    ] : null,
+                ],
+                'guiche' => [
+                    'nome' => $c->guiche->nome,
+                ],
+            ]);
+
         return Inertia::render('Dashboard', [
-            'metricas' => [
-                'aguardando' => Senha::query()->whereDate('data_referencia', today())->where('status', 'aguardando')->count(),
-                'chamadas' => Chamada::query()->whereDate('chamada_em', today())->count(),
-                'emAtendimento' => Atendimento::query()->where('status', 'em_atendimento')->count(),
-                'guichesAtivos' => Guiche::query()->where('ativo', true)->where('status', 'ativo')->count(),
-            ],
-            'ultimasChamadas' => Chamada::query()
-                ->with(['senha.grupoAtendimento', 'guiche'])
-                ->latest('chamada_em')
-                ->limit(5)
-                ->get(),
+            ...$dados,
+            'ultimasChamadas' => $ultimasChamadas,
         ]);
     }
 }

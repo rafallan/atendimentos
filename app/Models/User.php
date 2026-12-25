@@ -3,8 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserTipo;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Casts;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,7 +22,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $email
  * @property Carbon|null $email_verified_at
  * @property string $password
- * @property string $tipo
+ * @property UserTipo $tipo
  * @property bool $ativo
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
@@ -49,8 +49,14 @@ class User extends Authenticatable implements PasskeyUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
+            'tipo' => UserTipo::class,
             'ativo' => 'boolean',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->tipo === UserTipo::Admin;
     }
 
     /**

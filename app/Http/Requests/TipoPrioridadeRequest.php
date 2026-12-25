@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\NivelPrioridade;
+use App\Models\TipoPrioridade;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -13,7 +15,16 @@ class TipoPrioridadeRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $user = $this->user();
+        if (! $user) {
+            return false;
+        }
+
+        $tipo = $this->route('tipoPrioridade');
+
+        return $tipo instanceof TipoPrioridade
+            ? $user->can('update', $tipo)
+            : $user->can('create', TipoPrioridade::class);
     }
 
     /**
@@ -32,7 +43,14 @@ class TipoPrioridadeRequest extends FormRequest
                 'max:100',
                 Rule::unique('tipos_prioridade', 'nome')->ignore($tipoPrioridade),
             ],
-            'descricao' => ['nullable', 'string'],
+            'descricao' => ['nullable', 'string', 'max:500'],
+            'nivel_prioridade' => ['required', Rule::enum(NivelPrioridade::class)],
+            'sigla' => ['nullable', 'string', 'max:5'],
+            'cor' => ['required', Rule::in(['amber', 'sky', 'violet', 'emerald', 'neutral'])],
+            'exige_comprovante' => ['nullable', 'boolean'],
+            'exibir_no_painel' => ['nullable', 'boolean'],
+            'base_legal' => ['nullable', 'string', 'max:120'],
+            'ordem' => ['required', 'integer', 'min:0', 'max:999'],
             'ativo' => ['nullable', 'boolean'],
         ];
     }

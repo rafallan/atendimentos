@@ -2,27 +2,48 @@
 
 namespace App\Models;
 
+use App\Enums\GuicheStatus;
+use Carbon\CarbonImmutable;
+use Database\Factories\GuicheFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property string $nome
+ * @property int $numero
+ * @property GuicheStatus $status
+ * @property string|null $motivo_pausa
+ * @property CarbonImmutable|null $pausado_em
+ * @property int|null $grupo_atendimento_id
+ * @property bool $exclusivo_grupo
+ * @property int|null $user_id
+ * @property bool $ativo
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ */
 class Guiche extends Model
 {
-    /** @use HasFactory<\Database\Factories\GuicheFactory> */
+    /** @use HasFactory<GuicheFactory> */
     use HasFactory;
 
     protected $fillable = [
         'nome',
         'numero',
         'status',
+        'motivo_pausa',
+        'pausado_em',
         'grupo_atendimento_id',
+        'exclusivo_grupo',
         'user_id',
         'ativo',
     ];
 
     protected $attributes = [
-        'status' => 'ativo',
+        'status' => GuicheStatus::Ativo->value,
+        'exclusivo_grupo' => false,
         'ativo' => true,
     ];
 
@@ -33,6 +54,9 @@ class Guiche extends Model
     {
         return [
             'numero' => 'integer',
+            'status' => GuicheStatus::class,
+            'exclusivo_grupo' => 'boolean',
+            'pausado_em' => 'datetime',
             'ativo' => 'boolean',
         ];
     }

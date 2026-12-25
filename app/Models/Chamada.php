@@ -2,13 +2,26 @@
 
 namespace App\Models;
 
+use App\Enums\ChamadaTipo;
+use Carbon\CarbonImmutable;
+use Database\Factories\ChamadaFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $senha_id
+ * @property int $guiche_id
+ * @property int $user_id
+ * @property ChamadaTipo $tipo
+ * @property CarbonImmutable $chamada_em
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ */
 class Chamada extends Model
 {
-    /** @use HasFactory<\Database\Factories\ChamadaFactory> */
+    /** @use HasFactory<ChamadaFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -20,7 +33,7 @@ class Chamada extends Model
     ];
 
     protected $attributes = [
-        'tipo' => 'chamada',
+        'tipo' => ChamadaTipo::Chamada->value,
     ];
 
     /**
@@ -29,6 +42,7 @@ class Chamada extends Model
     protected function casts(): array
     {
         return [
+            'tipo' => ChamadaTipo::class,
             'chamada_em' => 'datetime',
         ];
     }

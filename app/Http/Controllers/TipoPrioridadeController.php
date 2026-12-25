@@ -9,32 +9,12 @@ use Inertia\Inertia;
 
 class TipoPrioridadeController extends Controller
 {
-    public function index(): RedirectResponse
-    {
-        return to_route('grupos-atendimento.index');
-    }
-
-    public function create(): RedirectResponse
-    {
-        return to_route('grupos-atendimento.index');
-    }
-
     public function store(TipoPrioridadeRequest $request): RedirectResponse
     {
         TipoPrioridade::query()->create($this->payload($request));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Tipo de prioridade criado.']);
 
-        return to_route('grupos-atendimento.index');
-    }
-
-    public function show(TipoPrioridade $tipoPrioridade): RedirectResponse
-    {
-        return to_route('grupos-atendimento.index');
-    }
-
-    public function edit(TipoPrioridade $tipoPrioridade): RedirectResponse
-    {
         return to_route('grupos-atendimento.index');
     }
 
@@ -49,6 +29,7 @@ class TipoPrioridadeController extends Controller
 
     public function destroy(TipoPrioridade $tipoPrioridade): RedirectResponse
     {
+        $this->authorize('delete', $tipoPrioridade);
         $tipoPrioridade->delete();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Tipo de prioridade removido.']);
@@ -62,6 +43,8 @@ class TipoPrioridadeController extends Controller
     private function payload(TipoPrioridadeRequest $request): array
     {
         return array_merge($request->validated(), [
+            'exige_comprovante' => $request->boolean('exige_comprovante'),
+            'exibir_no_painel' => $request->boolean('exibir_no_painel'),
             'ativo' => $request->boolean('ativo'),
         ]);
     }

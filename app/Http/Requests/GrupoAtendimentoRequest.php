@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\NivelPrioridade;
+use App\Models\GrupoAtendimento;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -13,7 +15,16 @@ class GrupoAtendimentoRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $user = $this->user();
+        if (! $user) {
+            return false;
+        }
+
+        $grupo = $this->route('grupoAtendimento');
+
+        return $grupo instanceof GrupoAtendimento
+            ? $user->can('update', $grupo)
+            : $user->can('create', GrupoAtendimento::class);
     }
 
     /**
@@ -33,9 +44,11 @@ class GrupoAtendimentoRequest extends FormRequest
                 'max:5',
                 Rule::unique('grupos_atendimento', 'prefixo')->ignore($grupoAtendimento),
             ],
-            'descricao' => ['nullable', 'string'],
+            'descricao' => ['nullable', 'string', 'max:500'],
             'prioridade' => ['required', 'integer', 'min:1', 'max:100'],
             'peso_chamada' => ['required', 'integer', 'min:1', 'max:100'],
+            'eh_prioritario' => ['nullable', 'boolean'],
+            'nivel_prioridade' => ['required', Rule::enum(NivelPrioridade::class)],
             'ativo' => ['nullable', 'boolean'],
         ];
     }

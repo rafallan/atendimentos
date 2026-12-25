@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EstrategiaFila;
+use App\Enums\GuicheStatus;
+use App\Enums\NivelPrioridade;
 use App\Http\Requests\GrupoAtendimentoRequest;
 use App\Models\ConfiguracaoAtendimento;
 use App\Models\GrupoAtendimento;
@@ -16,18 +19,45 @@ class GrupoAtendimentoController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('atendimento/Cadastros', [
-            'grupos' => GrupoAtendimento::query()->orderByDesc('prioridade')->orderBy('nome')->get(),
-            'tiposPrioridade' => TipoPrioridade::query()->orderBy('nome')->get(),
-            'guiches' => Guiche::query()->with(['grupoAtendimento:id,nome', 'user:id,name'])->orderBy('numero')->get(),
-            'configuracoes' => ConfiguracaoAtendimento::query()->latest('ativo')->latest('id')->get(),
-            'atendentes' => User::query()->where('ativo', true)->orderBy('name')->get(['id', 'name']),
-        ]);
-    }
+        $this->authorize('viewAny', GrupoAtendimento::class);
 
-    public function create(): RedirectResponse
-    {
-        return to_route('grupos-atendimento.index');
+        return Inertia::render('atendimento/Cadastros', [
+            'grupos' => GrupoAtendimento::query()
+                ->orderBy('nivel_prioridade')
+                ->orderByDesc('prioridade')
+                ->orderBy('nome')
+                ->get(),
+            'tiposPrioridade' => TipoPrioridade::query()
+                ->orderBy('nivel_prioridade')
+                ->orderBy('ordem')
+                ->orderBy('nome')
+                ->get(),
+            'guiches' => Guiche::query()
+                ->with(['grupoAtendimento:id,nome', 'user:id,name'])
+                ->orderBy('numero')
+                ->get(),
+            'configuracoes' => ConfiguracaoAtendimento::query()
+                ->latest('ativo')
+                ->latest('id')
+                ->get(),
+            'atendentes' => User::query()
+                ->where('ativo', true)
+                ->orderBy('name')
+                ->get(['id', 'name']),
+            'niveisPrioridade' => collect(NivelPrioridade::cases())->map(fn (NivelPrioridade $n): array => [
+                'value' => $n->value,
+                'label' => $n->label(),
+            ])->values(),
+            'estrategias' => collect(EstrategiaFila::cases())->map(fn (EstrategiaFila $e): array => [
+                'value' => $e->value,
+                'label' => $e->label(),
+                'description' => $e->description(),
+            ])->values(),
+            'statusGuicheOpcoes' => collect(GuicheStatus::cases())->map(fn (GuicheStatus $s): array => [
+                'value' => $s->value,
+                'label' => $s->label(),
+            ])->values(),
+        ]);
     }
 
     public function store(GrupoAtendimentoRequest $request): RedirectResponse
@@ -36,16 +66,6 @@ class GrupoAtendimentoController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Grupo criado.']);
 
-        return to_route('grupos-atendimento.index');
-    }
-
-    public function show(GrupoAtendimento $grupoAtendimento): RedirectResponse
-    {
-        return to_route('grupos-atendimento.index');
-    }
-
-    public function edit(GrupoAtendimento $grupoAtendimento): RedirectResponse
-    {
         return to_route('grupos-atendimento.index');
     }
 
@@ -60,6 +80,7 @@ class GrupoAtendimentoController extends Controller
 
     public function destroy(GrupoAtendimento $grupoAtendimento): RedirectResponse
     {
+        $this->authorize('delete', $grupoAtendimento);
         $grupoAtendimento->delete();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Grupo removido.']);
@@ -72,7 +93,11 @@ class GrupoAtendimentoController extends Controller
      */
     private function payload(GrupoAtendimentoRequest $request): array
     {
+        $nivel = NivelPrioridade::from($request->integer('nivel_prioridade'));
+
         return array_merge($request->validated(), [
+            'prefixo' => mb_strtoupper($request->string('prefixo')->toString()),
+            'eh_prioritario' => $request->boolean('eh_prioritario') || $nivel->isPrioritario(),
             'ativo' => $request->boolean('ativo'),
         ]);
     }

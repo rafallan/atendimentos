@@ -1,6 +1,15 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid, MonitorSpeaker, Settings2, Ticket } from '@lucide/vue';
+import { Link, usePage } from '@inertiajs/vue3';
+import {
+    BookOpen,
+    Headphones,
+    LayoutGrid,
+    MonitorSpeaker,
+    Settings2,
+    Ticket,
+    Tv,
+} from '@lucide/vue';
+import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -20,33 +29,45 @@ import { index as painelAtendimento } from '@/routes/painel-atendimento';
 import { index as senhas } from '@/routes/senhas';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-    {
-        title: 'Atendimento',
-        href: painelAtendimento(),
-        icon: MonitorSpeaker,
-    },
-    {
-        title: 'Emitir senha',
-        href: senhas(),
-        icon: Ticket,
-    },
-    {
-        title: 'Painel publico',
-        href: painelPublico(),
-        icon: MonitorSpeaker,
-    },
-    {
-        title: 'Cadastros',
-        href: gruposAtendimento(),
-        icon: Settings2,
-    },
-];
+const page = usePage();
+const isAdmin = computed(
+    () => (page.props.auth?.user as { tipo?: string } | null)?.tipo === 'admin',
+);
+
+const mainNavItems = computed<NavItem[]>(() => {
+    const items: NavItem[] = [
+        {
+            title: 'Dashboard',
+            href: dashboard(),
+            icon: LayoutGrid,
+        },
+        {
+            title: 'Atendimento',
+            href: painelAtendimento(),
+            icon: Headphones,
+        },
+        {
+            title: 'Emitir senha',
+            href: senhas(),
+            icon: Ticket,
+        },
+        {
+            title: 'Painel público (TV)',
+            href: painelPublico(),
+            icon: Tv,
+        },
+    ];
+
+    if (isAdmin.value) {
+        items.push({
+            title: 'Cadastros',
+            href: gruposAtendimento(),
+            icon: Settings2,
+        });
+    }
+
+    return items;
+});
 
 const documentationNavItems: NavItem[] = [
     {
@@ -58,14 +79,9 @@ const documentationNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
+        title: 'Painel TV',
+        href: painelPublico(),
+        icon: MonitorSpeaker,
     },
 ];
 </script>
@@ -86,7 +102,7 @@ const footerNavItems: NavItem[] = [
 
         <SidebarContent>
             <NavMain :items="mainNavItems" />
-            <NavMain label="Documentação" :items="documentationNavItems" />
+            <NavMain label="Ajuda" :items="documentationNavItems" />
         </SidebarContent>
 
         <SidebarFooter>

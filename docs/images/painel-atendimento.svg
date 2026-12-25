@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="1280" height="720" fill="#f8fafc"/>
+
+  <!-- Sidebar -->
+  <rect width="232" height="720" fill="#f1f5f9"/>
+  <line x1="232" y1="0" x2="232" y2="720" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="20" y="20" width="32" height="32" rx="8" fill="#0f172a"/>
+  <text x="36" y="41" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">A</text>
+  <text x="62" y="41" fill="#0f172a" font-size="15" font-weight="700">Atendimentos</text>
+
+  <g font-size="13" font-weight="500">
+    <text x="34" y="96" fill="#475569">Dashboard</text>
+    <rect x="14" y="110" width="204" height="36" rx="8" fill="#e2e8f0"/>
+    <text x="34" y="133" fill="#0f172a" font-weight="700">Atendimento</text>
+    <text x="34" y="170" fill="#475569">Emitir senha</text>
+    <text x="34" y="206" fill="#475569">Painel público (TV)</text>
+    <text x="34" y="242" fill="#475569">Cadastros</text>
+    <text x="34" y="294" fill="#94a3b8" font-size="11" font-weight="700">AJUDA</text>
+    <text x="34" y="322" fill="#475569">Documentação</text>
+  </g>
+
+  <!-- Breadcrumb header -->
+  <rect x="232" width="1048" height="52" fill="#ffffff"/>
+  <line x1="232" y1="52" x2="1280" y2="52" stroke="#e2e8f0"/>
+  <text x="256" y="32" fill="#0f172a" font-size="14" font-weight="600">Painel de atendimento</text>
+
+  <!-- Counter selector card -->
+  <rect x="256" y="72" width="668" height="106" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="276" y="98" fill="#475569" font-size="12" font-weight="600">Guichê de operação</text>
+  <rect x="276" y="106" width="320" height="36" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="290" y="129" fill="#0f172a" font-size="13">Guichê 04 (Pref.: Prioritário)</text>
+  <rect x="606" y="106" width="108" height="36" rx="7" fill="#0f172a"/>
+  <text x="660" y="129" fill="#ffffff" font-size="12.5" font-weight="600" text-anchor="middle">Usar guichê</text>
+
+  <rect x="734" y="112" width="52" height="24" rx="12" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="760" y="128" fill="#047857" font-size="11" font-weight="700" text-anchor="middle">Ativo</text>
+  <rect x="796" y="106" width="108" height="36" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="850" y="129" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Pausar</text>
+
+  <text x="276" y="164" fill="#64748b" font-size="11">Regra ativa: Híbrido com afinidade e transbordo  ·  Atalhos: F2 Chamar  ·  F3 Repetir  ·  F4 Iniciar</text>
+
+  <!-- Main Current Call Card -->
+  <rect x="256" y="196" width="446" height="346" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="276" y="228" fill="#0f172a" font-size="18" font-weight="700">Chamada atual</text>
+  <text x="276" y="246" fill="#64748b" font-size="12">Guichê 04</text>
+  <rect x="514" y="210" width="168" height="40" rx="8" fill="#0f172a"/>
+  <text x="598" y="235" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Chamar próxima (F2)</text>
+
+  <!-- Senha Card SP002 -->
+  <rect x="276" y="268" width="406" height="148" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="296" y="318" fill="#0f172a" font-size="42" font-weight="900">SP002</text>
+  <rect x="434" y="294" width="96" height="22" rx="11" fill="#fde68a" stroke="#f59e0b"/>
+  <text x="482" y="309" fill="#78350f" font-size="10.5" font-weight="700" text-anchor="middle">Especial 80+</text>
+  <rect x="594" y="286" width="70" height="22" rx="11" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="629" y="301" fill="#0369a1" font-size="10.5" font-weight="700" text-anchor="middle">Chamada</text>
+
+  <text x="296" y="344" fill="#475569" font-size="12.5">Especial 80+ · Idoso 80+ (Especial)</text>
+  <text x="296" y="368" fill="#0f172a" font-size="11.5" font-weight="600">Guichê 04</text>
+  <text x="366" y="368" fill="#64748b" font-size="11.5">Rechamadas: 1</text>
+  <text x="470" y="368" fill="#b45309" font-size="11.5" font-weight="600">Conferir comprovante</text>
+  <rect x="296" y="380" width="366" height="24" rx="5" fill="#ffffff" fill-opacity="0.75" stroke="#fcd34d"/>
+  <text x="306" y="396" fill="#78350f" font-size="10.5">Prioridade especial — conferir documento.</text>
+
+  <!-- Action buttons -->
+  <rect x="276" y="434" width="114" height="38" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="333" y="458" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Repetir (F3) 25s</text>
+
+  <rect x="398" y="434" width="96" height="38" rx="7" fill="#0f172a"/>
+  <text x="446" y="458" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle">Iniciar (F4)</text>
+
+  <rect x="502" y="434" width="84" height="38" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="544" y="458" fill="#b45309" font-size="12" font-weight="600" text-anchor="middle">Ausente</text>
+
+  <rect x="594" y="434" width="88" height="38" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="638" y="458" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Transferir</text>
+
+  <text x="276" y="512" fill="#64748b" font-size="11.5">Dica: use F2/F3/F4 para operar rapidamente sem tirar as mãos do teclado.</text>
+
+  <!-- Active Attendance Card -->
+  <rect x="718" y="196" width="206" height="346" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="736" y="226" fill="#64748b" font-size="13" font-weight="600">Atendimento atual</text>
+  <rect x="736" y="246" width="170" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+  <text x="821" y="378" fill="#94a3b8" font-size="12.5" text-anchor="middle">Nenhum atendimento</text>
+  <text x="821" y="396" fill="#94a3b8" font-size="12.5" text-anchor="middle">em andamento.</text>
+
+  <!-- Recent Absent Card -->
+  <rect x="256" y="560" width="668" height="132" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="276" y="588" fill="#64748b" font-size="13" font-weight="600">Ausentes recentes (hoje)</text>
+  <rect x="276" y="608" width="232" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="292" y="638" fill="#0f172a" font-size="15" font-weight="800">P002</text>
+  <text x="342" y="638" fill="#64748b" font-size="11.5">Guichê 04</text>
+  <rect x="412" y="620" width="82" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="453" y="639" fill="#0f172a" font-size="11" font-weight="600" text-anchor="middle">Rechamar</text>
+
+  <rect x="524" y="608" width="232" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="540" y="638" fill="#0f172a" font-size="15" font-weight="800">A003</text>
+  <text x="590" y="638" fill="#64748b" font-size="11.5">Guichê 03</text>
+  <rect x="660" y="620" width="82" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="701" y="639" fill="#0f172a" font-size="11" font-weight="600" text-anchor="middle">Rechamar</text>
+
+  <!-- Right Queue Sidebar -->
+  <rect x="944" y="72" width="312" height="620" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="966" y="102" fill="#475569" font-size="13" font-weight="700">Próximas na fila</text>
+  <rect x="1202" y="85" width="32" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="1218" y="100" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">14</text>
+
+  <!-- Queue Items -->
+  <g transform="translate(964,120)">
+    <rect width="272" height="72" rx="9" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#1</text>
+    <text x="34" y="30" fill="#0f172a" font-size="19" font-weight="800">SP003</text>
+    <rect x="104" y="14" width="60" height="19" rx="5" fill="#0f172a"/>
+    <text x="134" y="27" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">PRÓXIMA</text>
+    <text x="242" y="28" fill="#334155" font-size="11" text-anchor="end">2m</text>
+    <text x="14" y="52" fill="#78350f" font-size="11">Especial 80+ · Idoso 80+</text>
+  </g>
+
+  <g transform="translate(964,204)">
+    <rect width="272" height="62" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#2</text>
+    <text x="34" y="30" fill="#0f172a" font-size="18" font-weight="800">P006</text>
+    <text x="256" y="28" fill="#475569" font-size="11" text-anchor="end">11m</text>
+    <text x="14" y="49" fill="#64748b" font-size="11">Prioritário · Idoso (60 a 79 anos)</text>
+  </g>
+
+  <g transform="translate(964,276)">
+    <rect width="272" height="62" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#3</text>
+    <text x="34" y="30" fill="#0f172a" font-size="18" font-weight="800">P007</text>
+    <text x="256" y="28" fill="#475569" font-size="11" text-anchor="end">9m</text>
+    <text x="14" y="49" fill="#64748b" font-size="11">Prioritário · PcD</text>
+  </g>
+
+  <g transform="translate(964,348)">
+    <rect width="272" height="62" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#4</text>
+    <text x="34" y="30" fill="#0f172a" font-size="18" font-weight="800">P008</text>
+    <text x="256" y="28" fill="#475569" font-size="11" text-anchor="end">8m</text>
+    <text x="14" y="49" fill="#64748b" font-size="11">Prioritário · Autista (TEA)</text>
+  </g>
+
+  <g transform="translate(964,420)">
+    <rect width="272" height="62" rx="9" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#5</text>
+    <text x="34" y="30" fill="#0f172a" font-size="18" font-weight="800">P014</text>
+    <text x="256" y="28" fill="#5b21b6" font-size="11" text-anchor="end">12m</text>
+    <text x="14" y="49" fill="#5b21b6" font-size="11">Prioritário · Doador de sangue</text>
+  </g>
+
+  <g transform="translate(964,492)">
+    <rect width="272" height="82" rx="9" fill="#ffffff" stroke="#fcd34d"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#6</text>
+    <text x="34" y="30" fill="#0f172a" font-size="18" font-weight="800">A007</text>
+    <text x="256" y="28" fill="#b45309" font-size="11" font-weight="700" text-anchor="end">52m</text>
+    <text x="14" y="49" fill="#64748b" font-size="11">Comum</text>
+    <rect x="14" y="57" width="136" height="17" rx="4" fill="#fef3c7"/>
+    <text x="82" y="69" fill="#92400e" font-size="9.5" font-weight="700" text-anchor="middle">Espera máxima atingida</text>
+  </g>
+
+  <g transform="translate(964,584)">
+    <rect width="272" height="82" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="28" fill="#64748b" font-size="11" font-weight="700">#7</text>
+    <text x="34" y="30" fill="#0f172a" font-size="18" font-weight="800">A008</text>
+    <text x="256" y="28" fill="#475569" font-size="11" text-anchor="end">19m</text>
+    <text x="14" y="49" fill="#64748b" font-size="11">Comum</text>
+    <rect x="14" y="57" width="76" height="17" rx="4" fill="#e0f2fe"/>
+    <text x="52" y="69" fill="#0369a1" font-size="9.5" font-weight="700" text-anchor="middle">Transferida</text>
+  </g>
+</svg>
